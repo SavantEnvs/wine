@@ -1,0 +1,12 @@
+project: savantenvs/wine
+target: wmc
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/wmc --nls-dir=/mayhem/nls -O res -o out.res @@
+    afl: true
+    filepath: input.mc
+    timeout: 10
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/wmc/testsuite

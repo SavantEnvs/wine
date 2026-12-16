@@ -1,0 +1,41 @@
+#include <windef.h>
+#include <winuser.h>
+#define IDD_MAIN 100
+#define IDM_MAIN 200
+LANGUAGE LANG_ENGLISH, SUBLANG_DEFAULT
+STRINGTABLE
+{
+    1, "Hello"
+    2, L"Wide \x263A string\n"
+}
+IDM_MAIN MENU
+{
+    POPUP "&File"
+    {
+        MENUITEM "&Open...\tCtrl+O", 101
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", 102, GRAYED
+    }
+}
+IDM_MAIN ACCELERATORS
+{
+    "O", 101, VIRTKEY, CONTROL
+    "^X", 102
+}
+IDD_MAIN DIALOGEX 0, 0, 200, 100
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Test"
+FONT 8, "MS Shell Dlg"
+{
+    DEFPUSHBUTTON "OK", IDOK, 140, 80, 50, 14
+    EDITTEXT 300, 10, 10, 100, 12, ES_AUTOHSCROLL
+    CONTROL "", 301, "SysListView32", WS_BORDER, 10, 30, 100, 40
+}
+300 RCDATA { 1, 2L, "abc", 0x1234 }
+1 VERSIONINFO
+FILEVERSION 1,2,3,4
+FILEFLAGSMASK 0x3f
+{
+    BLOCK "StringFileInfo" { BLOCK "040904B0" { VALUE "FileDescription", "Test\0" } }
+    BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 }
+}

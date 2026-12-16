@@ -1,0 +1,12 @@
+project: savantenvs/wine
+target: winebuild
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/winebuild --dll -E @@ -o out.s
+    afl: true
+    filepath: input.spec
+    timeout: 10
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/winebuild/testsuite

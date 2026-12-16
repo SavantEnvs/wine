@@ -1,0 +1,11 @@
+project: savantenvs/wine
+target: winedump
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/winedump dump -C -x @@
+    afl: true
+    timeout: 10
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/winedump/testsuite

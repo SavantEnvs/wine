@@ -1,0 +1,12 @@
+project: savantenvs/wine
+target: wrc
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/wrc --nls-dir=/mayhem/nls -I/mayhem/include -I/mayhem/include/msvcrt -o out.res @@
+    afl: true
+    filepath: input.rc
+    timeout: 10
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/wrc/testsuite

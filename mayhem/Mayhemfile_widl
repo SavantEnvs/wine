@@ -1,0 +1,12 @@
+project: savantenvs/wine
+target: widl
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/widl -I/mayhem/include -I/mayhem/include/msvcrt -h -c -s -p -t -u @@
+    afl: true
+    filepath: input.idl
+    timeout: 10
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/widl/testsuite
